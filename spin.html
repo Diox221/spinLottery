@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuckySpin - Loterie Premium</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="spin.css">
+</head>
+<body data-theme="light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-dice me-2"></i>LuckySpin
+            </a>
+            <div class="d-flex align-items-center">
+                <div class="theme-switcher me-3">
+                    <button class="btn btn-sm btn-outline-light" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+                <button class="btn btn-outline-light" id="helpBtn">
+                    <i class="fas fa-question-circle"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <div class="row">
+            <!-- Left Panel - Participants -->
+            <div class="col-lg-4">
+                <div class="card shadow-lg mb-4">
+                    <div class="card-header bg-gradient-primary text-white">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-users me-2"></i>Participants
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="addParticipantForm" class="mb-3">
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="participantName" placeholder="Nom du participant" required>
+                                <button class="btn btn-primary" type="submit">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="d-grid gap-2 mb-3">
+                            <button class="btn btn-outline-primary" id="importCsvBtn">
+                                <i class="fas fa-file-import me-2"></i>Importer CSV
+                            </button>
+                            <input type="file" id="csvFileInput" accept=".csv" class="d-none">
+                        </div>
+
+                        <div class="participants-list-container">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6>Liste des participants</h6>
+                                <span class="badge bg-primary rounded-pill" id="participantCount">0</span>
+                            </div>
+                            <div id="participantsList" class="list-group"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-lg">
+                    <div class="card-header bg-gradient-info text-white">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-trophy me-2"></i>Historique des gagnants
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="winnersList" class="list-group"></div>
+                        <div class="d-grid gap-2 mt-3">
+                            <button class="btn btn-outline-info" id="exportResultsBtn">
+                                <i class="fas fa-download me-2"></i>Exporter les résultats
+                            </button>
+                            <button class="btn btn-outline-success" id="shareResultsBtn">
+                                <i class="fas fa-share-alt me-2"></i>Partager
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Panel - Roulette -->
+            <div class="col-lg-8">
+                <div class="card shadow-lg mb-4">
+                    <div class="card-header bg-gradient-success text-white text-center">
+                        <h4 class="card-title mb-0">
+                            <i class="fas fa-dice-d20 me-2"></i>Roulette de la Chance
+                        </h4>
+                    </div>
+                    <div class="card-body text-center">
+                        <div class="roulette-container mb-4">
+                            <canvas id="rouletteCanvas" width="400" height="400"></canvas>
+                            <div class="roulette-pointer"></div>
+                        </div>
+
+                        <div class="d-grid gap-2 col-md-8 mx-auto">
+                            <button class="btn btn-success btn-lg" id="spinButton" disabled>
+                                <i class="fas fa-play-circle me-2"></i>Lancer la roulette
+                            </button>
+                            <button class="btn btn-outline-danger" id="resetButton">
+                                <i class="fas fa-redo me-2"></i>Réinitialiser
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-lg">
+                    <div class="card-header bg-gradient-warning text-white">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-cog me-2"></i>Paramètres
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" id="soundToggle" checked>
+                                    <label class="form-check-label" for="soundToggle">Activer les sons</label>
+                                </div>
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" id="animationsToggle" checked>
+                                    <label class="form-check-label" for="animationsToggle">Animations</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="rotationSpeed" class="form-label">Vitesse de rotation</label>
+                                    <input type="range" class="form-range" id="rotationSpeed" min="1" max="10" value="5">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas" class="fixed-top" style="pointer-events: none;"></canvas>
+
+    <!-- QR Code Modal -->
+    <div class="modal fade" id="qrCodeModal" tabindex="-1">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Partager les résultats</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div id="qrcode" class="mb-3"></div>
+                    <p>Scannez ce QR code pour partager les résultats</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+   <script src="spin.js"></script>
+</body>
+</html>
